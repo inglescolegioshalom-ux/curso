@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso Gratuito - Professor Empreendedor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Open Sans', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#1a1a2e',
+                            primary: '#16213e',
+                            accent: '#e94560',
+                            light: '#f1f1f1',
+                            gold: '#fbbf24'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        /* Active State Styles */
+        .playlist-item.active {
+            background-color: rgba(233, 69, 96, 0.1);
+            border-left: 4px solid #e94560;
+            opacity: 1 !important;
+        }
+        .playlist-item.active h4 {
+            color: #e94560;
+        }
+        .playlist-item:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-brand-primary text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-brand-accent p-2 rounded-lg">
+                    <i class="fas fa-chalkboard-teacher text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-heading font-bold text-lg md:text-xl tracking-wide">PROFESSOR EMPREENDEDOR</h1>
+                    <p class="text-xs text-gray-400 font-medium">FORMAÇÃO GRATUITA</p>
+                </div>
+            </div>
+            <a href="https://professorempreendedor.com" target="_blank" class="hidden md:block bg-brand-accent hover:bg-red-600 text-white px-5 py-2 rounded-full font-bold text-sm transition duration-300 transform hover:scale-105 shadow-md">
+                Visitar Site de Materiais
+            </a>
+        </div>
+    </header>
+
+    <!-- Theater Mode Area -->
+    <main class="flex-grow bg-brand-dark">
+        <div class="container mx-auto px-4 py-6 md:py-8 h-full">
+            <div class="flex flex-col lg:flex-row gap-6 h-full">
+                
+                <!-- Main Video Column -->
+                <div class="w-full lg:w-3/4 flex flex-col">
+                    <div class="video-container bg-black border border-gray-800">
+                        <iframe 
+                            id="main-video-frame"
+                            src="https://www.youtube.com/embed/QRWRY0qIfAQ?rel=0&modestbranding=1" 
+                            title="YouTube video player" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    
+                    <div class="mt-4 text-white">
+                        <h2 id="video-title" class="text-2xl font-heading font-bold leading-tight">AULA 01: Como Começar a Dar Aulas Particulares de Inglês</h2>
+                        <div class="flex items-center gap-4 mt-2 text-sm text-gray-400">
+                            <!-- Placeholder views/date removed for dynamic feel, kept simple tags -->
+                            <span class="text-brand-accent font-semibold px-2 py-0.5 border border-brand-accent rounded text-xs">CURSO COMPLETO</span>
+                            <span class="bg-green-600 text-white font-semibold px-2 py-0.5 rounded text-xs">AULA DISPONÍVEL</span>
+                        </div>
+                        <p id="video-description" class="mt-4 text-gray-300 leading-relaxed text-sm md:text-base">
+                            Nesta aula introdutória, Laís Guerra te ensina o passo a passo para começar a empreender como professor particular. Descubra como lidar com contratos, organizar seu material didático e, o mais importante, como conseguir seu primeiro aluno particular.
+                        </p>
+                    </div>
+
+                    <!-- CTA Mobile Only -->
+                    <div class="lg:hidden mt-6 grid gap-4">
+                        <a href="#plataforma" class="bg-blue-600 text-white p-4 rounded-lg text-center font-bold shadow-lg">
+                            Conhecer a Plataforma de Gestão
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sidebar / Playlist -->
+                <div class="w-full lg:w-1/4 flex flex-col h-[500px] lg:h-auto bg-brand-primary rounded-xl overflow-hidden border border-gray-700 shadow-2xl">
+                    <div class="p-4 bg-gray-800 border-b border-gray-700">
+                        <h3 class="font-heading font-bold text-white text-sm uppercase tracking-wider">Conteúdo do Curso</h3>
+                        <p class="text-xs text-gray-400 mt-1">4 Aulas • Acesso Liberado</p>
+                    </div>
+                    <div class="flex-1 overflow-y-auto scrollbar-hide p-2 space-y-2" id="playlist-container">
+                        
+                        <!-- Aula 1 -->
+                        <div onclick="changeVideo('QRWRY0qIfAQ', 'AULA 01: Como Começar a Dar Aulas Particulares de Inglês', 'Nesta aula introdutória, aprenda o passo a passo para começar a empreender: contratos, materiais e primeiros passos.', this)" 
+                             class="playlist-item active p-3 rounded-lg cursor-pointer transition group">
+                            <div class="flex gap-3">
+                                <div class="relative w-24 flex-shrink-0">
+                                    <img src="https://img.youtube.com/vi/QRWRY0qIfAQ/mqdefault.jpg" class="w-full rounded shadow group-hover:opacity-100 transition" alt="Thumbnail">
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <i class="fas fa-play text-white text-xs bg-brand-accent p-1.5 rounded-full shadow-lg"></i>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col justify-center">
+                                    <span class="text-gray-400 text-xs font-bold mb-0.5 group-hover:text-brand-accent transition">AULA 01</span>
+                                    <h4 class="text-white text-sm font-semibold leading-tight line-clamp-2">Primeiros Passos e Contratos</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Aula 2 -->
+                        <div onclick="changeVideo('tgWR9zaXmX0', 'AULA 02: Como Conseguir o Primeiro Aluno', 'Aprenda estratégias práticas de marketing e networking para captar seus primeiros alunos particulares de forma rápida e eficiente.', this)" 
+                             class="playlist-item p-3 rounded-lg cursor-pointer transition group opacity-70 hover:opacity-100">
+                            <div class="flex gap-3">
+                                <div class="relative w-24 flex-shrink-0">
+                                    <img src="https://img.youtube.com/vi/tgWR9zaXmX0/mqdefault.jpg" class="w-full rounded shadow group-hover:opacity-100 transition" alt="Thumbnail">
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <i class="fas fa-play text-white text-xs bg-gray-800 bg-opacity-70 group-hover:bg-brand-accent p-1.5 rounded-full shadow-lg transition"></i>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col justify-center">
+                                    <span class="text-gray-400 text-xs font-bold mb-0.5 group-hover:text-brand-accent transition">AULA 02</span>
+                                    <h4 class="text-white text-sm font-semibold leading-tight line-clamp-2">Como Conseguir o Primeiro Aluno</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Aula 3 -->
+                        <div onclick="changeVideo('u4RZk_M_tuM', 'AULA 03: Apresentação e Venda de Aulas', 'Saiba como conduzir uma aula experimental ou de apresentação que converte interessados em alunos pagantes.', this)" 
+                             class="playlist-item p-3 rounded-lg cursor-pointer transition group opacity-70 hover:opacity-100">
+                            <div class="flex gap-3">
+                                <div class="relative w-24 flex-shrink-0">
+                                    <img src="https://img.youtube.com/vi/u4RZk_M_tuM/mqdefault.jpg" class="w-full rounded shadow group-hover:opacity-100 transition" alt="Thumbnail">
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <i class="fas fa-play text-white text-xs bg-gray-800 bg-opacity-70 group-hover:bg-brand-accent p-1.5 rounded-full shadow-lg transition"></i>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col justify-center">
+                                    <span class="text-gray-400 text-xs font-bold mb-0.5 group-hover:text-brand-accent transition">AULA 03</span>
+                                    <h4 class="text-white text-sm font-semibold leading-tight line-clamp-2">Apresentação e Venda de Aulas</h4>
+                                </div>
+                            </div>
+                        </div>
+                        
+                         <!-- Aula 4 -->
+                         <div onclick="changeVideo('f2u1I6N1ARs', 'AULA 04: Gestão Financeira e Profissionalização', 'Profissionalize seu negócio: aprenda sobre gestão financeira, precificação e como escalar suas aulas particulares.', this)" 
+                              class="playlist-item p-3 rounded-lg cursor-pointer transition group opacity-70 hover:opacity-100">
+                            <div class="flex gap-3">
+                                <div class="relative w-24 flex-shrink-0">
+                                    <img src="https://img.youtube.com/vi/f2u1I6N1ARs/mqdefault.jpg" class="w-full rounded shadow group-hover:opacity-100 transition" alt="Thumbnail">
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <i class="fas fa-play text-white text-xs bg-gray-800 bg-opacity-70 group-hover:bg-brand-accent p-1.5 rounded-full shadow-lg transition"></i>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col justify-center">
+                                    <span class="text-gray-400 text-xs font-bold mb-0.5 group-hover:text-brand-accent transition">AULA 04</span>
+                                    <h4 class="text-white text-sm font-semibold leading-tight line-clamp-2">Gestão Financeira e Profissionalização</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                    <!-- Sidebar Promo -->
+                    <div class="p-4 bg-gradient-to-br from-blue-900 to-blue-800 border-t border-blue-700">
+                        <p class="text-blue-200 text-xs font-bold uppercase mb-2">Ferramenta Recomendada</p>
+                        <h4 class="text-white font-bold text-sm mb-3">Organize sua escola hoje mesmo.</h4>
+                        <a href="https://professorempreendedor.com/professor-empreendedor-plataforma/" target="_blank" class="block w-full bg-white text-blue-900 text-center py-2 rounded font-bold text-xs hover:bg-blue-50 transition">
+                            TESTE GRÁTIS A PLATAFORMA
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Promotional Section -->
+    <section class="bg-white py-12 border-t border-gray-200" id="materiais">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-heading font-extrabold text-brand-dark mb-4">Ferramentas para o seu Sucesso</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Tudo o que você precisa para deixar de ser apenas um "dador de aulas" e se tornar um verdadeiro Professor Empreendedor.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                
+                <!-- Card Plataforma -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 transform hover:-translate-y-1 transition duration-300 flex flex-col" id="plataforma">
+                    <div class="bg-brand-primary h-2"></div>
+                    <div class="p-8 flex-grow">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="bg-blue-100 p-3 rounded-full text-blue-800">
+                                <i class="fas fa-laptop-code text-2xl"></i>
+                            </div>
+                            <span class="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full uppercase">7 Dias Grátis</span>
+                        </div>
+                        <h3 class="text-2xl font-heading font-bold text-gray-800 mb-3">Plataforma de Gestão</h3>
+                        <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                            Abandone as planilhas complexas. Tenha controle total sobre seus alunos, agendamentos, contratos e financeiro em um único painel intuitivo e bonito.
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start text-sm text-gray-700">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Controle financeiro automatizado</span>
+                            </li>
+                            <li class="flex items-start text-sm text-gray-700">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Gestão de contratos e alunos</span>
+                            </li>
+                            <li class="flex items-start text-sm text-gray-700">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span>Agenda inteligente sincronizada</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-8 pt-0 mt-auto">
+                        <a href="https://professorempreendedor.com/professor-empreendedor-plataforma/" target="_blank" class="block w-full bg-brand-primary hover:bg-blue-900 text-white font-bold py-4 rounded-xl text-center shadow-lg transition duration-300">
+                            COMEÇAR TESTE GRÁTIS
+                            <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card Materiais -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 transform hover:-translate-y-1 transition duration-300 flex flex-col relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-brand-accent text-white text-xs font-bold px-4 py-1 rounded-bl-lg z-10">BEST SELLER</div>
+                    <div class="bg-brand-accent h-2"></div>
+                    <div class="p-8 flex-grow">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="bg-red-100 p-3 rounded-full text-brand-accent">
+                                <i class="fas fa-book-open text-2xl"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-heading font-bold text-gray-800 mb-3">Materiais Didáticos Prontos</h3>
+                        <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                            Materiais completos para Kids, Adultos, Viagem e Business. Economize tempo de preparação e aumente sua renda revendendo o material para seus alunos.
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start text-sm text-gray-700">
+                                <i class="fas fa-check-circle text-brand-accent mt-1 mr-3"></i>
+                                <span>Lucro 100% seu na revenda</span>
+                            </li>
+                            <li class="flex items-start text-sm text-gray-700">
+                                <i class="fas fa-check-circle text-brand-accent mt-1 mr-3"></i>
+                                <span>Design profissional e atrativo</span>
+                            </li>
+                            <li class="flex items-start text-sm text-gray-700">
+                                <i class="fas fa-check-circle text-brand-accent mt-1 mr-3"></i>
+                                <span>Slides, exercícios e guia do professor</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-8 pt-0 mt-auto">
+                        <a href="https://professorempreendedor.com" target="_blank" class="block w-full bg-brand-accent hover:bg-red-600 text-white font-bold py-4 rounded-xl text-center shadow-lg transition duration-300">
+                            VER CATÁLOGO DE MATERIAIS
+                            <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-8 border-t border-gray-800">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-sm">
+            <div class="mb-4 md:mb-0">
+                <p class="font-heading font-bold text-white tracking-wider">PROFESSOR EMPREENDEDOR</p>
+                <p class="mt-1">Transformando professores em negócios lucrativos.</p>
+            </div>
+            <div class="flex gap-6">
+                <a href="https://www.youtube.com/@LaisGuerra" target="_blank" class="hover:text-brand-accent transition"><i class="fab fa-youtube text-xl"></i></a>
+                <a href="#" class="hover:text-brand-accent transition"><i class="fab fa-instagram text-xl"></i></a>
+                <a href="#" class="hover:text-brand-accent transition"><i class="fab fa-linkedin text-xl"></i></a>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 mt-8 pt-8 border-t border-gray-800 text-center text-xs">
+            &copy; 2025 Professor Empreendedor. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- Video Switching Logic -->
+    <script>
+        function changeVideo(videoId, title, description, element) {
+            // Update Iframe Source
+            const iframe = document.getElementById('main-video-frame');
+            iframe.src = `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&autoplay=1`;
+
+            // Update Text Content
+            document.getElementById('video-title').innerText = title;
+            document.getElementById('video-description').innerText = description;
+
+            // Scroll to top of video on mobile
+            if (window.innerWidth < 1024) {
+                document.querySelector('main').scrollIntoView({ behavior: 'smooth' });
+            }
+
+            // Update Active State Classes
+            const items = document.querySelectorAll('.playlist-item');
+            items.forEach(item => {
+                // Reset all items to inactive state
+                item.classList.remove('active');
+                item.classList.add('opacity-70', 'hover:opacity-100');
+                
+                // Reset play button color in sidebar
+                const icon = item.querySelector('.fa-play');
+                if (icon) {
+                    icon.classList.remove('bg-brand-accent');
+                    icon.classList.add('bg-gray-800', 'bg-opacity-70', 'group-hover:bg-brand-accent');
+                }
+            });
+
+            // Set clicked item to active
+            element.classList.add('active');
+            element.classList.remove('opacity-70', 'hover:opacity-100');
+            
+            // Highlight play button on active item
+            const activeIcon = element.querySelector('.fa-play');
+            if (activeIcon) {
+                activeIcon.classList.remove('bg-gray-800', 'bg-opacity-70', 'group-hover:bg-brand-accent');
+                activeIcon.classList.add('bg-brand-accent');
+            }
+        }
+    </script>
+</body>
+</html>
